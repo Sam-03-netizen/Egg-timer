@@ -1,0 +1,374 @@
+/* ---------- RESET ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- BODY (paper background) ---------- */
+body {
+  height: 100vh;
+  background: #f6efe7;
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+  font-family: 'Press Start 2P', monospace;
+  color: #4b3621;
+}
+
+/* ---------- CARD (sketchy paper) ---------- */
+.screen {
+  display: none;
+  width: 320px;
+  min-height: 380px;
+  padding: 24px;
+  background: #fff8ee;
+  border: 4px solid #4b3621;
+  box-shadow: 8px 8px 0 #4b3621;
+}
+
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+/* ---------- TITLE ---------- */
+h1, h2 {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* slightly imperfect alignment */
+h1 {
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ---------- BUTTONS (hand-drawn pill) ---------- */
+button {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  background: #f4b7b7;
+  border: 4px solid #4b3621;
+  padding: 14px;
+  box-shadow: 4px 4px 0 #4b3621;
+}
+
+/* wobble feel */
+button:hover {
+  transform: translate(-1px, -1px) rotate(-0.5deg);
+}
+
+button:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+/* ---------- MENU OPTIONS ---------- */
+.egg-option {
+  width: 100%;
+}
+
+/* ---------- EGG (hand-drawn vibe) ---------- */
+#egg {
+  font-size: 46px;
+  animation: float 3s ease-in-out infinite;
+  transform: rotate(1deg);
+}
+
+/* ---------- TIMER ---------- */
+#time {
+  font-size: 34px;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+/* ---------- SOFT MOTION ---------- */
+@keyframes float {
+  0% { transform: translateY(0) rotate(1deg); }
+  50% { transform: translateY(-6px) rotate(-1deg); }
+  100% { transform: translateY(0) rotate(1deg); }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 480px) {
+  .screen {
+    width: 100%;
+    min-height: 100%;
+    border-radius: 0;
+  }
+}
+/* menu title */
+.menu-title {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* menu buttons */
+.menu-options button {
+  background: #fff6ee;
+  border: 2px solid #4b3621;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 2px 3px 0 #4b3621;
+}
+
+/* egg icons */
+.egg-icon {
+  font-size: 28px;
+}
+
+.menu-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.menu-options button {
+  background: #fff8ee;
+  border: 4px solid #4b3621;
+  box-shadow: 4px 4px 0 #4b3621;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.menu-options img {
+  width: 40px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.menu-options span {
+  font-size: 10px;
+  margin-top: 6px;
+  display: block;
+}
+/* ---------- EGG CRACK ---------- */
+.egg-crack {
+  position: relative;
+  width: 60px;
+  height: 80px;
+  margin: 0 auto;
+}
+
+.egg {
+  position: absolute;
+  width: 60px;
+  height: 40px;
+  background: #fff;
+  border: 4px solid #4b3621;
+}
+
+.egg.top {
+  top: 0;
+  border-bottom: none;
+  border-radius: 30px 30px 10px 10px;
+}
+
+.egg.bottom {
+  bottom: 0;
+  border-top: none;
+  border-radius: 10px 10px 30px 30px;
+}
+
+/* text */
+.done-text {
+  font-size: 10px;
+  text-align: center;
+}
+@keyframes shake {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(3deg); }
+  50% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes crackTop {
+  to {
+    transform: translateY(-18px) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes crackBottom {
+  to {
+    transform: translateY(18px) rotate(10deg);
+    opacity: 0;
+  }
+}
+/* ---------- YOLK ---------- */
+.yolk {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: #ffcc33;
+  border: 4px solid #4b3621;
+  border-radius: 50%;
+  left: 50%;
+  top: 40%;
+  transform: translateX(-50%) scale(0);
+  opacity: 0;
+}
+@keyframes yolkPop {
+  0% {
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-50%) scale(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes shake {
+  0% { transform: rotate(0); }
+  20% { transform: rotate(4deg); }
+  40% { transform: rotate(-4deg); }
+  60% { transform: rotate(4deg); }
+  80% { transform: rotate(-4deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes yolkIdle {
+  0%   { transform: translateX(-50%) scale(1); }
+  50%  { transform: translateX(-50%) scale(1.08); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+.done-text {
+  font-size: 10px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.done-text.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ffcc33;
+  opacity: 0;
+}
+
+.s1 { top: 30%; left: 20%; }
+.s2 { top: 35%; right: 20%; }
+
+@keyframes sparkle {
+  0% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0); }
+}
+.yolk {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  background: #ffcc33;
+  border: 4px solid #4b3621;
+  border-radius: 50%;
+
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(1.15);
+  opacity: 1;
+  z-index: 5;
+}
+
+
+.done-text {
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.done-text.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+@keyframes yolkPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes yolkIdle {
+  0%   { transform: translate(-50%, -50%) scale(1.15); }
+  50%  { transform: translate(-50%, -50%) scale(1.22); }
+  100% { transform: translate(-50%, -50%) scale(1.15); }
+}
+
+#restart-btn {
+  margin-top: 10px;
+  padding: 10px 18px;
+
+  font-size: 12px;
+  font-family: 'Press Start 2P', monospace;
+
+  background: #f6bcbc;
+  border: 4px solid #4b3621;
+  box-shadow: 4px 4px 0 #4b3621;
+
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+#restart-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+@keyframes sparkleIdle {
+  0% { opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0; }
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ffcc33;
+  opacity: 0;
+}
+
+.s1 {
+  top: 30%;
+  left: 20%;
+  animation: sparkleIdle 2.5s ease-in-out infinite;
+}
+
+.s2 {
+  top: 35%;
+  right: 20%;
+  animation: sparkleIdle 2.5s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+.done-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}

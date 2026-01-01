@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egg Timer 🥚</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+  <!-- SCREEN 1: START -->
+<section id="start-screen" class="screen active">
+  <h1>Perfect eggs, every time 🥚</h1>
+  <button id="start-btn">Begin</button>
+</section>
+
+
+  <!-- SCREEN 2: MENU -->
+<section id="menu-screen" class="screen">
+
+  <div class="menu-header">
+    <span class="menu-title">Select your eggs for today 🍳🥚</span>
+  </div>
+
+<div class="menu-options">
+  <button class="egg-option" data-time="300" data-egg="soft">
+    <img src="assets/soft.png" alt="Soft egg">
+    <span>Soft boiled</span>
+  </button>
+
+  <button class="egg-option" data-time="420" data-egg="medium">
+    <img src="assets/medium.png" alt="Medium egg">
+    <span>Medium boiled</span>
+  </button>
+
+  <button class="egg-option" data-time="600" data-egg="hard">
+    <img src="assets/hard.png" alt="Hard egg">
+    <span>Hard boiled</span>
+  </button>
+
+  <button class="egg-option" data-time="720" data-egg="extra-hard">
+    <img src="assets/extra-hard.png" alt="Extra hard egg">
+    <span>Extra Hard</span>
+  </button>
+</div>
+
+
+</section>
+
+
+  <!-- SCREEN 3: COOKING -->
+  <section id="cook-screen" class="screen">
+    <h2>Cooking...</h2>
+    <img id="egg" src="assets/cooking.png" alt="Cooking egg">
+    
+    <div id="time">00:00</div>
+  </section>
+
+  <!-- SCREEN 4: DONE -->
+<section id="done-screen" class="screen">
+  <div class="done-content">
+
+    <div class="egg-crack">
+      <div class="egg top"></div>
+      <div class="egg bottom"></div>
+      <div class="yolk"></div>
+
+      <div class="sparkle s1"></div>
+      <div class="sparkle s2"></div>
+    </div>
+
+    <p class="done-text">Your egg is ready 🍳</p>
+
+    <button id="restart-btn">Restart</button>
+  </div>
+</section>
+
+
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>
